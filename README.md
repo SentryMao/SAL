@@ -1,5 +1,7 @@
 # Segment-Aware Learning (SAL) for Localizing Speech Deepfakes
 
+[🤗 Hugging Face checkpoints](https://huggingface.co/MaoYC/SAL) · [Evaluation instructions](#checkpoints)
+
 ## 📌 Introduction
 
 This is the **official implementation** of [our paper](https://arxiv.org/abs/2601.21925):
@@ -108,11 +110,23 @@ Hydra overrides:
 
 ## 🧪 Evaluation
 
-Evaluate a trained checkpoint:
+### Checkpoints
+
+All three models were trained on PartialSpoof. Download a checkpoint and use the matching configuration and pretrained encoder.
+
+| Model | Download (`ckpt_path`) | `model` | Encoder (`model.net.ckpt`) |
+| --- | --- | --- | --- |
+| SAL (WavLM) | [SAL_WavLM.ckpt](https://huggingface.co/MaoYC/SAL/resolve/main/SAL_WavLM.ckpt) | `sal/wavlm_cf` | `WavLM-Large.pt` |
+| SAL (W2V2-XLSR) | [SAL_W2V2.ckpt](https://huggingface.co/MaoYC/SAL/resolve/main/SAL_W2V2.ckpt) | `sal/w2v2_cf` | `xlsr2_300m.pt` |
+| S0 baseline (W2V2-XLSR) | [S0_W2V2.ckpt](https://huggingface.co/MaoYC/SAL/resolve/main/S0_W2V2.ckpt) | `baseline/pool_xlsr` | `xlsr2_300m.pt` |
+
+To evaluate SAL with WavLM on PartialSpoof at 160 ms, replace the paths below with your local paths. Use `data=partialspoof` without `+experiment=...` to keep RawBoost disabled during evaluation.
 
 ```bash
-python src/eval.py data=partialspoof model=SAL_WavLM \
-  ckpt_path=/your/path/to/checkpoint.ckpt
+python src/eval.py data=partialspoof model=sal/wavlm_cf \
+  data.root=/path/to/PartialSpoof \
+  model.net.ckpt=/path/to/WavLM-Large.pt \
+  ckpt_path=/path/to/train/checkpoints/SAL_WavLM.ckpt
 ```
 
 Metrics:
